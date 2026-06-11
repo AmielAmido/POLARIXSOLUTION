@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Polarix Solution connects high-intent leads with growth-focused businesses through data-driven lead arbitrage."
+    />
+    <title>Polarix Solution | Smart Solutions. Future Ready.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              polarix: {
+                black: "#050505",
+                carbon: "#111214",
+                steel: "#cfd2d4",
+                silver: "#f4f4f2",
+                amber: "#f2b35c",
+                gold: "#ffe2a7",
+              },
+            },
+            fontFamily: {
+              display: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              amber: "0 0 34px rgba(242, 179, 92, 0.22)",
+              steel: "inset 0 1px 0 rgba(255,255,255,0.18), 0 20px 80px rgba(0,0,0,0.46)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+      :root {
+        color-scheme: dark;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      section {
+        scroll-margin-top: 5rem;
+      }
+
+      body {
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        background:
+          radial-gradient(circle at 16% 14%, rgba(242, 179, 92, 0.14), transparent 24rem),
+          radial-gradient(circle at 82% 34%, rgba(255, 255, 255, 0.08), transparent 24rem),
+          linear-gradient(180deg, #050505 0%, #0b0c0d 45%, #050505 100%);
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        content: "";
+        opacity: 0.26;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: linear-gradient(to bottom, black, transparent 84%);
+      }
+
+      .metal-text {
+        color: #f7f7f5;
+        background: linear-gradient(92deg, #ffffff 4%, #9fa3a6 32%, #f6f2e9 52%, #74797c 84%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .glass-panel {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.035));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 90px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(22px);
+      }
+
+      .carbon-texture {
+        background-color: #0b0c0d;
+        background-image:
+          linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+          linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%),
+          linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%);
+        background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+        background-size: 18px 18px;
+      }
+
+      .amber-line {
+        background: linear-gradient(90deg, transparent, rgba(242, 179, 92, 0.9), transparent);
+      }
+
+      .starfield {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .starfield span {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 999px;
+        background: #ffe2a7;
+        box-shadow: 0 0 16px rgba(255, 226, 167, 0.9);
+        animation: pulse 3.4s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.38;
+          transform: scale(0.75);
+        }
+
+        50% {
+          opacity: 1;
+          transform: scale(1.25);
+        }
+      }
+
+      .nav-link {
+        position: relative;
+      }
+
+      .nav-link::after {
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 0;
+        height: 1px;
+        content: "";
+        background: linear-gradient(90deg, #ffffff, #f2b35c);
+        transition: width 180ms ease;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .form-field:focus {
+        border-color: rgba(242, 179, 92, 0.82);
+        box-shadow: 0 0 0 4px rgba(242, 179, 92, 0.12), 0 0 24px rgba(242, 179, 92, 0.08);
+        outline: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen overflow-x-hidden text-polarix-silver antialiased">
+    <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/60 backdrop-blur-2xl">
+      <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8" aria-label="Main navigation">
+        <a href="#home" class="flex items-center gap-3" aria-label="Polarix Solution home">
+          <img
+            src="images/POLARIXLOGO.jpg"
+            alt="Polarix Solution compass logo"
+            class="h-11 w-11 rounded-md border border-white/20 object-cover shadow-amber"
+          />
+          <span class="text-base font-bold tracking-wide text-white sm:text-lg">Polarix Solution</span>
+        </a>
+
+        <div class="hidden items-center gap-8 md:flex">
+          <a class="nav-link text-sm font-medium text-white/75 hover:text-white" href="#home">Home</a>
+          <a class="nav-link text-sm font-medium text-white/75 hover:text-white" href="#about">About Us</a>
+          <a class="nav-link text-sm font-medium text-white/75 hover:text-white" href="#services">Services</a>
+          <a class="nav-link text-sm font-medium text-white/75 hover:text-white" href="#contact">Contact</a>
+        </div>
+
+        <div class="hidden items-center gap-3 md:flex">
+          <a
+            href="#contact"
+            class="group rounded-md border border-polarix-amber/50 bg-polarix-amber px-5 py-2.5 text-sm font-bold text-black shadow-amber transition duration-200 hover:-translate-y-0.5 hover:bg-polarix-gold hover:shadow-[0_0_42px_rgba(242,179,92,0.35)]"
+          >
+            Get Started
+            <span class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </a>
+        </div>
+
+        <button
+          id="menuToggle"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/20 text-white md:hidden"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <span class="h-0.5 w-5 bg-current before:block before:h-0.5 before:w-5 before:-translate-y-2 before:bg-current before:content-[''] after:block after:h-0.5 after:w-5 after:translate-y-1.5 after:bg-current after:content-['']"></span>
+        </button>
+              </nav>
+
+      <div id="mobileMenu" class="hidden border-t border-white/10 bg-black/90 px-5 py-5 backdrop-blur-xl md:hidden">
+        <div class="mx-auto grid max-w-7xl gap-4">
+          <a class="mobile-link text-sm font-medium text-white/80" href="#home">Home</a>
+          <a class="mobile-link text-sm font-medium text-white/80" href="#about">About Us</a>
+          <a class="mobile-link text-sm font-medium text-white/80" href="#services">Services</a>
+          <a class="mobile-link text-sm font-medium text-white/80" href="#contact">Contact</a>
+          <a href="#contact" class="mobile-link mt-2 rounded-md bg-polarix-amber px-4 py-3 text-center text-sm font-bold text-black">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="relative min-h-screen overflow-hidden pt-20">
+        <div class="absolute inset-0">
+          <img src="IMAGES/BANNERWITHOUTTEXTS.jpg" alt="" class="h-full w-full object-cover opacity-55" />
+          <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,5,5,0.96)_0%,rgba(5,5,5,0.68)_43%,rgba(5,5,5,0.24)_100%)]"></div>
+          <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-polarix-black to-transparent"></div>
+        </div>
+
+        <div class="starfield" aria-hidden="true">
+          <span style="left: 10%; top: 30%"></span>
+          <span style="left: 29%; top: 19%; animation-delay: 700ms"></span>
+          <span style="left: 61%; top: 25%; animation-delay: 1200ms"></span>
+          <span style="left: 74%; top: 41%; animation-delay: 400ms"></span>
+          <span style="left: 87%; top: 58%; animation-delay: 950ms"></span>
+        </div>
+
+        <div class="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-7xl items-center px-5 py-16 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <div class="mb-6 inline-flex items-center gap-3 rounded-md border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-polarix-gold backdrop-blur">
+              <span class="h-1.5 w-1.5 rounded-full bg-polarix-amber shadow-[0_0_18px_rgba(242,179,92,0.9)]"></span>
+              Smart Solutions. Future Ready.
+            </div>
+            <h1 class="metal-text text-5xl font-black leading-[0.98] tracking-normal sm:text-6xl lg:text-8xl">Polarix Solution</h1>
+            <p class="mt-7 max-w-2xl text-lg leading-8 text-white/80 sm:text-xl">
+              Smart Solutions. Future Ready. Revolutionizing Lead Arbitrage through data-driven technology.
+            </p>
+            <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+              <a
+                href="#video"
+                class="rounded-md border border-white/20 bg-white px-6 py-3.5 text-center text-sm font-bold text-black transition duration-200 hover:-translate-y-0.5 hover:bg-polarix-silver hover:shadow-steel"
+              >
+                Watch Trailer
+              </a>
+              <a
+                href="#contact"
+                class="rounded-md border border-polarix-amber/60 bg-polarix-amber/10 px-6 py-3.5 text-center text-sm font-bold text-polarix-gold shadow-amber transition duration-200 hover:-translate-y-0.5 hover:bg-polarix-amber hover:text-black"
+              >
+                Partner With Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="video" class="relative px-5 py-24 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-6xl">
+          <div class="mx-auto max-w-3xl text-center">
+            <p class="text-sm font-bold uppercase tracking-[0.28em] text-polarix-amber">Featured Trailer</p>
+            <h2 class="mt-4 text-3xl font-black text-white sm:text-5xl">See the Signal Behind the Leads</h2>
+            <p class="mt-5 text-base leading-7 text-white/60 sm:text-lg">
+              A polished space for your business trailer, framed with the same metallic precision and amber constellation glow as the Polarix brand.
+            </p>
+          </div>
+
+          <div class="relative mt-12 rounded-md border border-polarix-amber/40 bg-black/70 p-2 shadow-[0_0_80px_rgba(242,179,92,0.16)] sm:p-3">
+            <div class="amber-line absolute -top-px left-1/2 h-px w-2/3 -translate-x-1/2"></div>
+            <div class="glass-panel overflow-hidden rounded-md">
+              <video
+                class="aspect-video w-full bg-black object-cover"
+                controls
+                preload="metadata"
+                poster="images/POLARIXBANNER.jpg"
+                aria-label="Polarix Solution business trailer video"
+              >
+                <source src="" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="relative px-5 py-24 sm:px-6 lg:px-8">
+        <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[0.28em] text-polarix-amber">About Us</p>
+            <h2 class="mt-4 text-3xl font-black text-white sm:text-5xl">Built by Computer Science innovators for smarter growth.</h2>
+            <p class="mt-6 text-lg leading-8 text-white/70">
+              Polarix Solution is a tech-forward lead arbitrage firm founded by two Computer Science students with a shared belief:
+              businesses should receive leads that are measured, optimized, and routed with intent.
+            </p>
+                        <p class="mt-5 text-base leading-7 text-white/60">
+              We combine data systems, conversion strategy, and disciplined qualification to connect high-quality prospects with companies ready to scale.
+            </p>
+          </div>
+
+          <div class="carbon-texture rounded-md border border-white/10 p-5 shadow-steel">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <article class="glass-panel rounded-md p-6 transition duration-200 hover:-translate-y-1 hover:border-polarix-amber/40">
+                <div class="mb-5 h-10 w-10 rounded-md border border-polarix-amber/40 bg-polarix-amber/10 text-center text-2xl leading-10 text-polarix-gold">⌖</div>
+                <h3 class="text-lg font-bold text-white">Capture</h3>
+                <p class="mt-3 text-sm leading-6 text-white/60">Attract high-intent prospects through targeted funnels and conversion-focused touchpoints.</p>
+              </article>
+              <article class="glass-panel rounded-md p-6 transition duration-200 hover:-translate-y-1 hover:border-polarix-amber/40">
+                <div class="mb-5 h-10 w-10 rounded-md border border-polarix-amber/40 bg-polarix-amber/10 text-center text-2xl leading-10 text-polarix-gold">◇</div>
+                <h3 class="text-lg font-bold text-white">Optimize</h3>
+                <p class="mt-3 text-sm leading-6 text-white/60">Filter, score, and enrich lead data so businesses can focus on prospects with stronger buying signals.</p>
+              </article>
+              <article class="glass-panel rounded-md p-6 transition duration-200 hover:-translate-y-1 hover:border-polarix-amber/40">
+                <div class="mb-5 h-10 w-10 rounded-md border border-polarix-amber/40 bg-polarix-amber/10 text-center text-2xl leading-10 text-polarix-gold">→</div>
+                <h3 class="text-lg font-bold text-white">Route</h3>
+                <p class="mt-3 text-sm leading-6 text-white/60">Match the right leads with the right partners quickly, cleanly, and with measurable performance.</p>
+              </article>
+              <article class="glass-panel rounded-md p-6 transition duration-200 hover:-translate-y-1 hover:border-polarix-amber/40">
+                <div class="mb-5 h-10 w-10 rounded-md border border-polarix-amber/40 bg-polarix-amber/10 text-center text-2xl leading-10 text-polarix-gold">✦</div>
+                <h3 class="text-lg font-bold text-white">Scale</h3>
+                <p class="mt-3 text-sm leading-6 text-white/60">Turn demand into a repeatable acquisition engine that supports sustainable business growth.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="px-5 py-24 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-7xl">
+          <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p class="text-sm font-bold uppercase tracking-[0.28em] text-polarix-amber">Services</p>
+              <h2 class="mt-4 text-3xl font-black text-white sm:text-5xl">Lead arbitrage with a sharper compass.</h2>
+            </div>
+            <div class="grid gap-4 md:grid-cols-3">
+              <article class="rounded-md border border-white/10 bg-white/[0.045] p-6 transition duration-200 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.07]">
+                <h3 class="text-lg font-bold text-white">Lead Sourcing</h3>
+                <p class="mt-3 text-sm leading-6 text-white/60">Campaign-ready acquisition flows designed to capture qualified buyer interest.</p>
+              </article>
+              <article class="rounded-md border border-white/10 bg-white/[0.045] p-6 transition duration-200 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.07]">
+                <h3 class="text-lg font-bold text-white">Qualification Systems</h3>
+                <p class="mt-3 text-sm leading-6 text-white/60">Data checks, intent scoring, and structured handoff criteria for better partner outcomes.</p>
+              </article>
+              <article class="rounded-md border border-white/10 bg-white/[0.045] p-6 transition duration-200 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.07]">
+                <h3 class="text-lg font-bold text-white">Partner Routing</h3>
+                <p class="mt-3 text-sm leading-6 text-white/60">Responsive routing workflows that connect prospects to the business best equipped to serve them.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="px-5 py-24 sm:px-6 lg:px-8">
+        <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[0.28em] text-polarix-amber">Contact</p>
+            <h2 class="mt-4 text-3xl font-black text-white sm:text-5xl">Ready to turn demand into direction?</h2>
+            <p class="mt-6 max-w-xl text-lg leading-8 text-white/70">
+              Tell us about your business and the kind of leads you want to reach. Polarix Solution will help map the next step.
+            </p>
+          </div>
+
+          <form class="glass-panel rounded-md p-6 sm:p-8" action="#" method="post">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="block">
+                <span class="text-sm font-semibold text-white/80">Name</span>
+                <input class="form-field mt-2 w-full rounded-md border border-white/20 bg-black/50 px-4 py-3 text-white placeholder:text-white/40 transition" type="text" name="name" placeholder="Your name" autocomplete="name" required />
+              </label>
+              <label class="block">
+                <span class="text-sm font-semibold text-white/80">Email</span>
+                <input class="form-field mt-2 w-full rounded-md border border-white/20 bg-black/50 px-4 py-3 text-white placeholder:text-white/40 transition" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+              </label>
+              <label class="block sm:col-span-2">
+                <span class="text-sm font-semibold text-white/80">Business Name</span>
+                <input class="form-field mt-2 w-full rounded-md border border-white/20 bg-black/50 px-4 py-3 text-white placeholder:text-white/40 transition" type="text" name="business" placeholder="Company or brand" autocomplete="organization" />
+              </label>
+              <label class="block sm:col-span-2">
+                <span class="text-sm font-semibold text-white/80">Message</span>
+                <textarea class="form-field mt-2 min-h-36 w-full resize-y rounded-md border border-white/20 bg-black/50 px-4 py-3 text-white placeholder:text-white/40 transition" name="message" placeholder="Tell us what kind of growth you are targeting." required></textarea>
+              </label>
+            </div>
+            <button class="mt-6 w-full rounded-md border border-polarix-amber/60 bg-polarix-amber px-6 py-3.5 text-sm font-black text-black shadow-amber transition duration-200 hover:-translate-y-0.5 hover:bg-polarix-gold hover:shadow-[0_0_42px_rgba(242,179,92,0.35)]" type="submit">
+              Submit Inquiry
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 px-5 py-10 sm:px-6 lg:px-8">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
+        <div class="flex items-center gap-3">
+          <img src="images/POLARIXLOGO.jpg" alt="" class="h-9 w-9 rounded-md border border-white/20 object-cover" />
+          <p class="text-sm text-white/60">© <span id="year"></span> Polarix Solution. All rights reserved.</p>
+        </div>
+                <div class="flex items-center gap-5 text-sm">
+          <a class="text-white/60 transition hover:text-polarix-gold" href="https://www.facebook.com/profile.php?id=61590926302040" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a class="text-white/60 transition hover:text-polarix-gold" href="#home">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const menuToggle = document.querySelector("#menuToggle");
+      const mobileMenu = document.querySelector("#mobileMenu");
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = !mobileMenu.classList.contains("hidden");
+        mobileMenu.classList.toggle("hidden");
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open navigation menu");
+        });
+      });
+
+      document.querySelector("#year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
